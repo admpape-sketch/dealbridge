@@ -25,11 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261218">
 <style>
-header .w{gap:12px}
-nav{gap:12px;font-size:.86rem;white-space:nowrap}
-nav a{color:#F5F3EE;flex-shrink:0}
 .lang{display:flex;gap:4px;flex-shrink:0}
 .lang button{background:none;border:1px solid #ffffff44;color:#F5F3EE;border-radius:6px;padding:4px 9px;font:600 .8rem "Instrument Sans",sans-serif;cursor:pointer;opacity:.75}
 .lang button[aria-pressed="true"]{opacity:1;border-color:var(--cu);background:#B8733355}
@@ -50,22 +47,15 @@ nav a{color:#F5F3EE;flex-shrink:0}
 .cf{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);max-width:none}
 .cf input{flex:1}.cf .btn{padding:9px 14px}
 
-/* Auth & photos */
 .auth-nav{display:flex;align-items:center;gap:8px;margin-left:4px;flex-shrink:0}
-.auth-link{color:#F5F3EE;text-decoration:none;font-size:.85rem;font-weight:500;padding:6px 11px;border:1px solid #ffffff44;border-radius:6px;transition:.2s;background:none;cursor:pointer;white-space:nowrap}
+.auth-link{color:#F5F3EE;text-decoration:none;font-size:.84rem;font-weight:500;padding:6px 11px;border:1px solid #ffffff44;border-radius:6px;transition:.2s;background:none;cursor:pointer;white-space:nowrap}
 .auth-link:hover{border-color:var(--cu);background:#ffffff11}
-.auth-signup{margin:0;padding:7px 13px;font-size:.85rem;white-space:nowrap}
+.auth-signup{margin:0;padding:7px 13px;font-size:.84rem;white-space:nowrap}
 .role-badge{background:var(--cu);color:#fff;font-size:.65rem;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-left:6px;letter-spacing:.03em}
+.logo-fallback{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:1.15rem;color:#F5F3EE;letter-spacing:.02em;padding:6px 0}
 .card-img{width:100%;height:175px;object-fit:cover;border-radius:8px;margin-bottom:14px;display:block;background:var(--soft)}
 .hero-banner{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin:24px 0 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid #ffffff22;display:block}
-.img-missing{opacity:.65}
-@media(max-width:1180px){
-  #mb{display:block}
-  nav{display:none;position:fixed;top:calc(72px + env(safe-area-inset-top,0px));left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:16px 20px;gap:12px;z-index:12;border-bottom:2px solid var(--cu);max-height:calc(100vh - 72px);overflow-y:auto;white-space:normal}
-  nav.open{display:flex}
-  .lang{margin-left:auto}
-  .auth-nav{margin:6px 0 0;flex-wrap:wrap}
-}
+@media(max-width:1180px){.lang{margin-left:auto}.auth-nav{margin:6px 0 0;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -229,15 +219,17 @@ nav a{color:#F5F3EE;flex-shrink:0}
   <form id="cf" class="cf" autocomplete="off"><input id="ci" required maxlength="300"><button id="cs" class="btn" type="submit" style="margin:0"></button></form>
 </section>
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261218"></script>
 
 <script>
-// Fallback vizyèl si yon imaj lokal pa egziste sou GitHub Pages
-document.querySelectorAll('img').forEach(function(img){
+document.querySelectorAll('img[src*="logo.jpg"]').forEach(function(img){
   img.addEventListener('error', function(){
-    if(img.dataset.fallbackDone) return;
-    img.dataset.fallbackDone = '1';
-    img.classList.add('img-missing');
+    if(img.dataset.replaced) return;
+    img.dataset.replaced = '1';
+    var span = document.createElement('span');
+    span.className = 'logo-fallback';
+    span.textContent = 'DealBridge Partners';
+    img.replaceWith(span);
   });
 });
 </script>
