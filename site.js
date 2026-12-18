@@ -2,7 +2,18 @@
 var MUL={"Services B2B":[4,6],"Technologie":[5,8],"Commerce de détail":[3,5],"Hôtellerie et tourisme":[4,6],"Logistique":[4,6],"Agroalimentaire":[4,6],"Santé":[5,7]};
 var $=function(s){return document.querySelector(s)};
 var mb=$('#mb'),nav=$('#nav');
-if(mb&&nav)mb.onclick=function(){nav.classList.toggle('open')};
+if(mb&&nav){
+  mb.onclick=function(){
+    var open=nav.classList.toggle('open');
+    mb.setAttribute('aria-expanded',String(open));
+  };
+  document.addEventListener('click',function(e){
+    if(nav.classList.contains('open')&&!nav.contains(e.target)&&e.target!==mb){
+      nav.classList.remove('open');
+      mb.setAttribute('aria-expanded','false');
+    }
+  });
+}
 
 /* Page « Entreprises à vendre » : filtres */
 var fs=$('#fs'),fc=$('#fc'),dl=$('#dl');
@@ -19,7 +30,7 @@ if(fs&&fc&&dl){
 var val=$('#val');
 if(val)val.onsubmit=function(e){
   e.preventDefault();
-  var f=new FormData(val),sec=f.get('Secteur'),eb=+f.get('EBITDA ou bénéfice annuel ($)'),r=MUL[sec];
+  var f=new FormData(val),sec=f.get('Secteur'),eb=+f.get('EBITDA ou bénéfice annuel ($)'),r=MUL[sec]||[4,6];
   var fmt=function(n){return (Math.round(n/1000)*1000).toLocaleString('fr-FR')};
   $('#vr').innerHTML='<div class="res">Fourchette indicative<strong>'+fmt(eb*r[0])+' $ – '+fmt(eb*r[1])+' $</strong><p class="note" style="color:#C9CFDA">Basé sur un multiple de '+r[0]+' à '+r[1]+' fois l’EBITDA pour le secteur '+sec+'. Estimation indicative, non contractuelle.</p><a class="btn" href="rendez-vous.html">Obtenir une analyse approfondie</a></div>';
 };
