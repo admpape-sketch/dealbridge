@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion — DealBridge Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: #F5F3EE; color: #0B1A2E; font-family: "Instrument Sans", sans-serif; margin: 0; }
+  .auth-wrap { min-height: 85vh; display: grid; place-items: center; padding: 30px 16px; }
+  .auth-box { background: #fff; max-width: 420px; width: 100%; padding: 34px; border-radius: 12px; border: 1px solid #E2DDD5; box-shadow: 0 12px 32px rgba(11,26,46,0.08); }
+  .auth-box h1 { font-family: "Newsreader", serif; font-size: 1.85rem; margin: 0 0 8px; color: #0B1A2E; }
+  .auth-box p.sub { color: #526075; font-size: 0.95rem; margin: 0 0 22px; }
+  .fg { margin-bottom: 16px; }
+  .fg label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+  .fg input { width: 100%; padding: 11px 13px; border: 1px solid #CBD2D9; border-radius: 8px; font: inherit; box-sizing: border-box; }
+  .fg input:focus { outline: none; border-color: #B87333; }
+  .btn-submit { width: 100%; background: #0B1A2E; color: #F5F3EE; border: 2px solid #B87333; padding: 12px; border-radius: 8px; font: 600 1rem "Instrument Sans", sans-serif; cursor: pointer; margin-top: 8px; }
+  .btn-submit:hover { background: #142A47; }
+  .forgot { display: block; text-align: right; font-size: 0.84rem; color: #526075; margin-top: -8px; margin-bottom: 16px; cursor: pointer; text-decoration: underline; }
+  .msg-box { padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 14px; display: none; }
+  .msg-err { background: #FEE2E2; color: #991B1B; border: 1px solid #F87171; }
+  .msg-ok { background: #DCFCE7; color: #166534; border: 1px solid #4ADE80; }
+  .auth-foot { text-align: center; margin-top: 18px; font-size: 0.9rem; color: #526075; }
+  .auth-foot a { color: #B87333; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <a class="logo" href="index.html"><img src="images/logo.jpg" alt="DealBridge Partners"></a>
+    <nav><a href="index.html">← Retour à l'accueil</a></nav>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth-box">
+    <h1>Accès Data Room</h1>
+    <p class="sub">Connectez-vous pour suivre vos dossiers et opportunités confidentielles.</p>
+
+    <div id="status-msg" class="msg-box"></div>
+
+    <form id="login-form">
+      <div class="fg">
+        <label for="email">Adresse e-mail</label>
+        <input type="email" id="email" required placeholder="nom@entreprise.com">
+      </div>
+      <div class="fg">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" required placeholder="••••••••">
+      </div>
+      <span class="forgot" id="forgot-pwd">Mot de passe oublié ?</span>
+      <button type="submit" class="btn-submit" id="submit-btn">Se connecter</button>
+    </form>
+
+    <div class="auth-foot">
+      Pas encore de compte ? <a href="inscription.html">Créer un compte</a>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+ const firebaseConfig = {
+  apiKey: "AIzaSyD63RgJBkU0SfTn8aumZhYSu2MExMcFg-4",
+  authDomain: "dealbridge12.firebaseapp.com",
+  projectId: "dealbridge12",
+  storageBucket: "dealbridge12.firebasestorage.app",
+  messagingSenderId: "704553737347",
+  appId: "1:704553737347:web:80d939ccf9e1d7674c0fb6",
+  measurementId: "G-2V7JMZT50X"
+};
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const form = document.getElementById('login-form');
+  const msgBox = document.getElementById('status-msg');
+  const submitBtn = document.getElementById('submit-btn');
+
+  function showMessage(text, isError = true) {
+    msgBox.textContent = text;
+    msgBox.className = 'msg-box ' + (isError ? 'msg-err' : 'msg-ok');
+    msgBox.style.display = 'block';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Connexion...";
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      showMessage("Connexion réussie ! Redirection...", false);
+      setTimeout(() => { window.location.href = "index.html"; }, 1000);
+    } catch (error) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Se connecter";
+      if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
+        showMessage("E-mail ou mot de passe incorrect.");
+      } else if (error.code === 'auth/too-many-requests') {
+        showMessage("Trop de tentatives. Veuillez réessayer plus tard.");
+      } else {
+        showMessage("Erreur de connexion : " + error.message);
+      }
+    }
+  });
+
+  // Réinitialisation du mot de passe
+  document.getElementById('forgot-pwd').addEventListener('click', async () => {
+    const email = document.getElementById('email').value.trim();
+    if (!email) {
+      showMessage("Veuillez saisir votre adresse e-mail ci-dessus avant de cliquer sur Mot de passe oublié.");
+      return;
+    }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showMessage("Un lien de réinitialisation a été envoyé à " + email, false);
+    } catch (error) {
+      showMessage("Impossible d'envoyer l'e-mail : " + error.message);
+    }
+  });
+</script>
+</body>
+</html>

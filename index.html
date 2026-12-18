@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DealBridge Partners — Acheter, vendre et transmettre des entreprises</title>
+<meta name="description" content="Nous connectons des propriétaires avec des acquéreurs qualifiés et accompagnons chaque transaction de la valorisation au closing.">
+<meta name="theme-color" content="#0B1A2E">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<!-- Aperçu du lien : remplacez https://www.votredomaine.com par l’adresse réelle de votre site -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DealBridge Partners">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="DealBridge Partners — Acheter, vendre et transmettre des entreprises">
+<meta property="og:description" content="Nous connectons des propriétaires avec des acquéreurs qualifiés et accompagnons chaque transaction de la valorisation au closing.">
+<meta property="og:url" content="https://www.votredomaine.com/">
+<meta property="og:image" content="https://www.votredomaine.com/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DealBridge Partners — Acheter, vendre et transmettre des entreprises">
+<meta name="twitter:description" content="Nous connectons des propriétaires avec des acquéreurs qualifiés et accompagnons chaque transaction de la valorisation au closing.">
+<meta name="twitter:image" content="https://www.votredomaine.com/images/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.lang{display:flex;gap:4px}
+.lang button{background:none;border:1px solid #ffffff44;color:#F5F3EE;border-radius:6px;padding:4px 9px;font:600 .8rem "Instrument Sans",sans-serif;cursor:pointer;opacity:.75}
+.lang button[aria-pressed="true"]{opacity:1;border-color:var(--cu);background:#B8733355}
+.lang button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.cbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;border-radius:50%;border:2px solid var(--cu);background:var(--navy);color:#F5F3EE;cursor:pointer;display:grid;place-items:center}
+.cbtn:hover{background:#142A47}.cbtn svg{width:26px;height:26px}
+.cpanel{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:20;width:min(370px,calc(100vw - 32px));height:min(520px,calc(100vh - 150px));background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px #0006}
+.cpanel[hidden]{display:none}
+.ch{background:var(--navy);color:#F5F3EE;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--cu)}
+.ch b{font:600 1.05rem Newsreader,serif}.ch button{background:none;border:0;color:#F5F3EE;font-size:1.5rem;line-height:1;cursor:pointer}
+.cm{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 13px;border-radius:10px;font-size:.93rem;line-height:1.45}
+.m.b{background:var(--soft);align-self:flex-start}.m.u{background:var(--cu);color:#fff;align-self:flex-end}
+.m a{color:var(--cu);font-weight:600}.m.u a{color:#fff}
+.cc{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.cc button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:5px 11px;font:inherit;font-size:.82rem;cursor:pointer}
+.cc button:hover{border-color:var(--cu)}
+.cf{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);max-width:none}
+.cf input{flex:1}.cf .btn{padding:9px 14px}
+
+/* Styles ajoutés pour l'authentification et les photos */
+.auth-nav{display:flex;align-items:center;gap:8px;margin-left:8px}
+.auth-link{color:#F5F3EE;text-decoration:none;font-size:.88rem;font-weight:500;padding:7px 12px;border:1px solid #ffffff44;border-radius:6px;transition:.2s}
+.auth-link:hover{border-color:var(--cu);background:#ffffff11}
+.card-img{width:100%;height:175px;object-fit:cover;border-radius:8px;margin-bottom:14px;display:block}
+.hero-banner{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin:24px 0 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid #ffffff22}
+@media(max-width:900px){.lang{margin-left:auto;margin-right:10px}.auth-nav{margin:10px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w">
+    <a class="logo" href="index.html" aria-label="DealBridge Partners, accueil"><img src="images/logo.jpg" alt="DealBridge Partners"></a>
+    <button id="mb" aria-label="Menu">Menu</button>
+    <nav id="nav">
+      <a href="acheter.html">Acheter</a>
+      <a href="vendre.html">Vendre</a>
+      <a href="entreprises-a-vendre.html">Opportunités</a>
+      <a href="services.html">Services</a>
+      <a href="processus.html">Processus</a>
+      <a href="evaluation.html">Évaluation</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="ressources.html">Ressources</a>
+      <a href="contact.html">Contact</a>
+      <div class="auth-nav" id="auth-area">
+        <a href="connexion.html" class="auth-link" id="nav-login">Connexion</a>
+        <a href="inscription.html" class="btn" style="margin:0;padding:8px 14px;opacity:1" id="nav-signup">S'inscrire</a>
+      </div>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language / Idioma">
+      <button type="button" data-l="fr" lang="fr" title="Français" aria-pressed="true">FR</button>
+      <button type="button" data-l="en" lang="en" title="English" aria-pressed="false">EN</button>
+      <button type="button" data-l="es" lang="es" title="Español" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="w">
+      <img class="herologo" src="images/logo.jpg" alt="DealBridge Partners : Connect, Transact, Grow">
+      <h1>La plateforme confidentielle pour acheter, vendre et transmettre des entreprises.</h1>
+      <p>Nous connectons des propriétaires avec des acquéreurs qualifiés et accompagnons chaque transaction de la valorisation au closing.</p>
+      <a class="btn " href="deposer.html">Vendre mon entreprise</a>
+      <a class="btn o" href="devenir-acheteur.html">Trouver une entreprise</a>
+      
+      <!-- Photo libre de droits : Réunion stratégique / M&A -->
+      <img class="hero-banner" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80" alt="Conseil et transmission d'entreprises">
+
+      <div class="stats">
+        <div><b>4 niveaux</b>d’accès confidentiel</div>
+        <div><b>NDA</b>signé avant toute information sensible</div>
+        <div><b>1 Advisor</b>dédié à chaque dossier</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ">
+    <div class="w">
+      <h2>Trois piliers</h2>
+      <div class="g">
+        <div class="c">
+          <h3>Confidentialité</h3>
+          <p>Protection des informations sensibles : profils anonymes, NDA électronique et Data Room à accès contrôlé.</p>
+        </div>
+        <div class="c">
+          <h3>Qualification</h3>
+          <p>Des opportunités et des acquéreurs soigneusement sélectionnés. Nous privilégions la qualité au volume.</p>
+        </div>
+        <div class="c">
+          <h3>Accompagnement</h3>
+          <p>Une expertise humaine à chaque étape, de la valorisation au closing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="w">
+      <h2>Opportunités récentes</h2>
+      <div class="g">
+        <div class="c big">
+          <!-- Photo libre de droits : Services B2B -->
+          <img class="card-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Bureaux PME services B2B">
+          <span class="tag">Services B2B · Caraïbes</span>
+          <h3>PME de services B2B</h3>
+          <p>CA : 1,5 M$<br>EBITDA : 300 K$<br>15 employés<br>Prix indicatif : sur demande</p>
+          <p style="margin-top:14px"><a class="btn o" href="devenir-acheteur.html">Voir le dossier</a></p>
+        </div>
+        <div class="c big">
+          <!-- Photo libre de droits : SaaS / Tech -->
+          <img class="card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Éditeur de logiciels SaaS">
+          <span class="tag">Technologie · Amérique du Nord</span>
+          <h3>Éditeur de logiciels SaaS</h3>
+          <p>CA : 2,8 M$<br>EBITDA : 700 K$<br>22 employés<br>Prix indicatif : sur demande</p>
+          <p style="margin-top:14px"><a class="btn o" href="devenir-acheteur.html">Voir le dossier</a></p>
+        </div>
+        <div class="c big">
+          <!-- Photo libre de droits : Commerce spécialisé -->
+          <img class="card-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80" alt="Chaîne de boutiques spécialisées">
+          <span class="tag">Commerce de détail · Caraïbes</span>
+          <h3>Chaîne de boutiques spécialisées</h3>
+          <p>CA : 3,2 M$<br>EBITDA : 400 K$<br>28 employés<br>Prix indicatif : sur demande</p>
+          <p style="margin-top:14px"><a class="btn o" href="devenir-acheteur.html">Voir le dossier</a></p>
+        </div>
+      </div>
+      <p style="margin-top:20px"><a class="btn o" href="entreprises-a-vendre.html">Voir toutes les opportunités</a></p>
+    </div>
+  </section>
+
+  <section class="sec ">
+    <div class="w">
+      <h2>Combien vaut votre entreprise ?</h2>
+      <p>Obtenez une fourchette indicative en deux minutes, sans engagement.</p>
+      <a class="btn " href="evaluation.html">Estimer ma valeur</a>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="w">
+      <h2>Prêt à lancer votre projet ?</h2>
+      <p>Échangeons en toute confidentialité avec un Advisor.</p>
+      <a class="btn " href="rendez-vous.html">Prendre rendez-vous</a>
+      <a class="btn o" href="evaluation.html">Estimer mon entreprise</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="g">
+      <div>
+        <img class="flogo" src="images/logo.jpg" alt="DealBridge Partners">
+        <p>Acheter, vendre et transmettre des entreprises en toute confidentialité.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a href="index.html">Accueil</a>
+        <a href="acheter.html">Acheter une entreprise</a>
+        <a href="vendre.html">Vendre une entreprise</a>
+        <a href="entreprises-a-vendre.html">Entreprises à vendre</a>
+        <a href="services.html">Nos services</a>
+        <a href="processus.html">Notre processus</a>
+        <a href="evaluation.html">Évaluation d’entreprise</a>
+        <a href="a-propos.html">À propos de nous</a>
+        <a href="pourquoi.html">Pourquoi nous choisir</a>
+      </div>
+      <div>
+        <h3>Confiance</h3>
+        <a href="temoignages.html">Témoignages</a>
+        <a href="etudes-de-cas.html">Études de cas</a>
+        <a href="ressources.html">Ressources / Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="rendez-vous.html">Prendre rendez-vous</a>
+        <a href="deposer.html">Déposer une entreprise</a>
+        <a href="devenir-acheteur.html">Devenir acheteur</a>
+        <a href="mentions.html">Confidentialité et mentions légales</a>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px;color:#8B97AB">© 2026 DealBridge Partners. Informations indicatives, sans valeur de conseil.</p>
+  </div>
+</footer>
+
+<button id="cb" class="cbtn" type="button" aria-expanded="false" aria-controls="cp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+</button>
+<section id="cp" class="cpanel" hidden aria-labelledby="ct">
+  <div class="ch"><b id="ct"></b><button id="cx" type="button">×</button></div>
+  <div id="cm" class="cm" aria-live="polite"></div>
+  <div id="cc" class="cc"></div>
+  <form id="cf" class="cf" autocomplete="off"><input id="ci" required maxlength="300"><button id="cs" class="btn" type="submit" style="margin:0"></button></form>
+</section>
+
+<script src="js/site.js"></script>
+
+<!-- CONNEXION FIREBASE & GESTION DE SESSION -->
+<!-- CONNEXION FIREBASE & GESTION DE SESSION -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  // Configuration Firebase de votre projet dealbridge12
+  const firebaseConfig = {
+    apiKey: "AIzaSyD63RgJBkU0SfTn8aumZhYSu2MExMcFg-4",
+    authDomain: "dealbridge12.firebaseapp.com",
+    projectId: "dealbridge12",
+    storageBucket: "dealbridge12.firebasestorage.app",
+    messagingSenderId: "704553737347",
+    appId: "1:704553737347:web:80d939ccf9e1d7674c0fb6",
+    measurementId: "G-2V7JMZT50X"
+  };
+
+  // Initialisation propre de Firebase, Auth, Firestore et Analytics
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const authArea = document.getElementById('auth-area');
+
+  // Écouteur d'état de connexion de l'utilisateur
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      let displayName = user.displayName || user.email.split('@')[0];
+      let roleBadge = "";
+
+      // Récupération sécurisée du profil et du rôle depuis Firestore
+      try {
+        const userDocRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userDocRef);
+        if (userSnap.exists()) {
+          const data = userSnap.data();
+          if (data.fullname) displayName = data.fullname;
+          if (data.role) {
+            roleBadge = `<span style="background:var(--cu);color:#fff;font-size:.65rem;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-left:6px;letter-spacing:.03em;">${data.role}</span>`;
+          }
+        }
+      } catch (err) {
+        console.warn("Impossible de charger le profil Firestore :", err.message);
+      }
+
+      // Affichage du nom, du rôle et du bouton de déconnexion dans la navbar
+      authArea.innerHTML = `
+        <span style="color:#F5F3EE;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;">👤 ${displayName} ${roleBadge}</span>
+        <button type="button" id="btn-logout" class="auth-link" style="background:none;cursor:pointer;">Déconnexion</button>
+      `;
+
+      // Gestion du clic sur le bouton de déconnexion
+      document.getElementById('btn-logout').addEventListener('click', async () => {
+        try {
+          await signOut(auth);
+          window.location.reload();
+        } catch (error) {
+          console.error("Erreur lors de la déconnexion :", error);
+        }
+      });
+    }
+  });
+</script>
+
+<script>
+(function(){
+/* ===== 1. TRADUCTIONS : clé = texte français de la page, valeur = [anglais, espagnol] ===== */
+var D={
+"Menu":["Menu","Menú"],"Acheter":["Buy","Comprar"],"Vendre":["Sell","Vender"],"Opportunités":["Opportunities","Oportunidades"],"Services":["Services","Servicios"],"Processus":["Process","Proceso"],"Évaluation":["Valuation","Valoración"],"À propos":["About","Acerca de"],"Ressources":["Resources","Recursos"],"Contact":["Contact","Contacto"],
+"Connexion":["Log in","Iniciar sesión"],"S'inscrire":["Sign up","Registrarse"],"Déconnexion":["Log out","Cerrar sesión"],
+"DealBridge Partners — Acheter, vendre et transmettre des entreprises":["DealBridge Partners — Buy, sell and transfer businesses","DealBridge Partners — Comprar, vender y transferir empresas"],
+"La plateforme confidentielle pour acheter, vendre et transmettre des entreprises.":["The confidential platform to buy, sell and transfer businesses.","La plataforma confidencial para comprar, vender y transferir empresas."],
+"Nous connectons des propriétaires avec des acquéreurs qualifiés et accompagnons chaque transaction de la valorisation au closing.":["We connect business owners with qualified buyers and guide every transaction from valuation to closing.","Conectamos a propietarios con compradores calificados y acompañamos cada transacción, de la valoración al cierre."],
+"Vendre mon entreprise":["Sell my business","Vender mi empresa"],"Trouver une entreprise":["Find a business","Encontrar una empresa"],
+"4 niveaux":["4 levels","4 niveles"],"d’accès confidentiel":["of confidential access","de acceso confidencial"],"signé avant toute information sensible":["signed before any sensitive information","firmado antes de cualquier información sensible"],"dédié à chaque dossier":["dedicated to every file","dedicado a cada expediente"],
+"Trois piliers":["Three pillars","Tres pilares"],"Confidentialité":["Confidentiality","Confidencialidad"],
+"Protection des informations sensibles : profils anonymes, NDA électronique et Data Room à accès contrôlé.":["Protection of sensitive information: anonymous profiles, electronic NDA and a Data Room with controlled access.","Protección de la información sensible: perfiles anónimos, NDA electrónico y Data Room con acceso controlado."],
+"Qualification":["Qualification","Calificación"],"Des opportunités et des acquéreurs soigneusement sélectionnés. Nous privilégions la qualité au volume.":["Carefully selected opportunities and buyers. We favor quality over volume.","Oportunidades y compradores cuidadosamente seleccionados. Priorizamos la calidad sobre el volumen."],
+"Accompagnement":["Support","Acompañamiento"],"Une expertise humaine à chaque étape, de la valorisation au closing.":["Human expertise at every step, from valuation to closing.","Experiencia humana en cada etapa, de la valoración al cierre."],
+"Opportunités récentes":["Recent opportunities","Oportunidades recientes"],
+"PME de services B2B":["B2B services SME","Pyme de servicios B2B"],"Éditeur de logiciels SaaS":["SaaS software publisher","Editor de software SaaS"],"Chaîne de boutiques spécialisées":["Specialty retail chain","Cadena de tiendas especializadas"],
+"Services B2B":["B2B services","Servicios B2B"],"Technologie":["Technology","Tecnología"],"Commerce de détail":["Retail","Comercio minorista"],"Caraïbes":["Caribbean","Caribe"],"Amérique du Nord":["North America","Norteamérica"],
+"Prix indicatif : sur demande":["Indicative price: on request","Precio indicativo: a solicitud"],"Voir le dossier":["View the file","Ver el expediente"],"Voir toutes les opportunités":["See all opportunities","Ver todas las oportunidades"],
+"Combien vaut votre entreprise ?":["How much is your business worth?","¿Cuánto vale su empresa?"],"Obtenez une fourchette indicative en deux minutes, sans engagement.":["Get an indicative range in two minutes, no commitment.","Obtenga un rango indicativo en dos minutos, sin compromiso."],"Estimer ma valeur":["Estimate my value","Estimar mi valor"],
+"Prêt à lancer votre projet ?":["Ready to start your project?","¿Listo para iniciar su proyecto?"],"Échangeons en toute confidentialité avec un Advisor.":["Let’s talk in full confidentiality with an Advisor.","Hablemos con total confidencialidad con un Advisor."],"Prendre rendez-vous":["Book an appointment","Reservar una cita"],"Estimer mon entreprise":["Estimate my business","Estimar mi empresa"],
+"Acheter, vendre et transmettre des entreprises en toute confidentialité.":["Buy, sell and transfer businesses in full confidentiality.","Comprar, vender y transferir empresas con total confidencialidad."],"Pages":["Pages","Páginas"],"Confiance":["Trust","Confianza"],
+"Accueil":["Home","Inicio"],"Acheter une entreprise":["Buy a business","Comprar una empresa"],"Vendre une entreprise":["Sell a business","Vender una empresa"],"Entreprises à vendre":["Businesses for sale","Empresas en venta"],"Nos services":["Our services","Nuestros servicios"],"Notre processus":["Our process","Nuestro proceso"],"Évaluation d’entreprise":["Business valuation","Valoración de empresas"],"À propos de nous":["About us","Sobre nosotros"],"Pourquoi nous choisir":["Why choose us","Por qué elegirnos"],"Témoignages":["Testimonials","Testimonios"],"Études de cas":["Case studies","Casos de éxito"],"Ressources / Blog":["Resources / Blog","Recursos / Blog"],"Déposer une entreprise":["List a business","Publicar una empresa"],"Devenir acheteur":["Become a buyer","Ser comprador"],"Confidentialité et mentions légales":["Privacy and legal notice","Privacidad y aviso legal"],
+"© 2026 DealBridge Partners. Informations indicatives, sans valeur de conseil.":["© 2026 DealBridge Partners. Indicative information, not advice.","© 2026 DealBridge Partners. Información indicativa, sin valor de asesoramiento."]
+};
+var LBL={CA:["Revenue","Ingresos"],EBITDA:["EBITDA","EBITDA"]},EMP=["employees","empleados"];
+var L='fr',I={fr:-1,en:0,es:1};
+function tr(t,l){var i=I[l],m;if(i<0)return t;
+ if(D[t])return D[t][i];
+ if(t.indexOf(' · ')>0)return t.split(' · ').map(function(x){return D[x]?D[x][i]:x}).join(' · ');
+ if(m=t.match(/^(CA|EBITDA) : (.+)$/))return LBL[m[1]][i]+': '+(i===0?m[2].replace(',','.'):m[2]);
+ if(m=t.match(/^(\d+) employés$/))return m[1]+' '+EMP[i];
+ return t}
+function walk(l){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('script,style,#cp')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n;
+ while(n=w.nextNode()){if(n.__o===undefined)n.__o=n.data;var t=n.__o.trim();if(!t)continue;n.data=n.__o.replace(t,tr(t,l))}}
+
+/* ===== 2. TEXTES DU CHATBOT ===== */
+var KB=[
+["bonjour|salut|bonsoir|hello|hi|hey|hola|buenas",["Bonjour ! Je suis l’assistant DealBridge. Posez-moi une question sur l’achat, la vente ou l’évaluation d’une entreprise.","Hello! I’m the DealBridge assistant. Ask me about buying, selling or valuing a business.","¡Hola! Soy el asistente de DealBridge. Pregúnteme sobre comprar, vender o valorar una empresa."]],
+["vend|vente|cedant|sell|sale|vender|venta|ceder",["Pour vendre : estimez la valeur de votre entreprise, échangez avec un Advisor, nous préparons un dossier anonyme, puis nous le présentons à des acheteurs qualifiés jusqu’au closing. <a href=\"deposer.html\">Déposer mon entreprise</a>","To sell: estimate your business value, talk to an Advisor, we prepare an anonymous file and present it to qualified buyers through to closing. <a href=\"deposer.html\">List my business</a>","Para vender: estime el valor de su empresa, hable con un Advisor, preparamos un expediente anónimo y lo presentamos a compradores calificados hasta el cierre. <a href=\"deposer.html\">Publicar mi empresa</a>"]],
+["achet|acquer|acquis|repreneur|investi|buy|acquire|acquisition|investor|comprar|compra|adquir|inversor",["Pour acheter : créez votre profil d’acquisition, recevez des opportunités compatibles, signez le NDA, puis accédez à la Data Room après validation de votre profil. <a href=\"devenir-acheteur.html\">Devenir acheteur</a>","To buy: create your acquisition profile, receive matching opportunities, sign the NDA, then access the Data Room once your profile is validated. <a href=\"devenir-acheteur.html\">Become a buyer</a>","Para comprar: cree su perfil de adquisición, reciba oportunidades compatibles, firme el NDA y acceda a la Data Room tras validar su perfil. <a href=\"devenir-acheteur.html\">Ser comprador</a>"]],
+["valeur|valoris|estim|prix|vaut|value|worth|valuation|price|valor|vale|precio",["Notre simulateur donne une fourchette indicative à partir de l’EBITDA et du secteur. Ce n’est pas une expertise : un Advisor affine ensuite l’analyse. <a href=\"evaluation.html\">Estimer ma valeur</a>","Our simulator gives an indicative range based on EBITDA and sector. It is not a professional appraisal: an Advisor then refines the analysis. <a href=\"evaluation.html\">Estimate my value</a>","Nuestro simulador da un rango indicativo según el EBITDA y el sector. No es una tasación profesional: un Advisor afina después el análisis. <a href=\"evaluation.html\">Estimar mi valor</a>"]],
+["confiden|nda|securi|anonym|secret|privacy|secure|seguridad|privacidad|anonim|protec|data room|dataroom",["Les annonces sont anonymes : ni nom, ni adresse, ni clients. L’identité n’est révélée qu’après la signature d’un NDA et la validation de l’acheteur. Les documents restent dans une Data Room à accès contrôlé.","Listings are anonymous: no name, address or clients. Identity is only revealed after an NDA is signed and the buyer is validated. Documents stay in a Data Room with controlled access.","Los anuncios son anónimos: sin nombre, dirección ni clientes. La identidad solo se revela tras firmar un NDA y validar al comprador. Los documentos permanecen en una Data Room de acceso controlado."]],
+["cout|frais|commission|tarif|honorair|cost|fee|pricing|charge|costo|tarifa|cuesta|honorario|comision",["Le coût dépend du dossier : éventuels frais de mise en route et commission versée à la réussite de la transaction. <a href=\"rendez-vous.html\">Demandez un devis à un Advisor</a>.","Cost depends on the file: possible set-up fees and a success commission paid when the deal completes. <a href=\"rendez-vous.html\">Ask an Advisor for a quote</a>.","El costo depende del caso: posibles gastos iniciales y una comisión por éxito al cerrarse la operación. <a href=\"rendez-vous.html\">Solicite un presupuesto a un Advisor</a>."]],
+["etape|processus|duree|temps|step|process|how long|timeline|proceso|etapas|duracion|tiempo",["Une transaction suit ces étapes : profil anonyme, NDA, validation, Data Room, questions-réponses, offre et LOI, due diligence, closing. Cela prend souvent plusieurs mois. <a href=\"processus.html\">Voir le processus</a>","A deal follows these steps: anonymous profile, NDA, validation, Data Room, Q&A, offer and LOI, due diligence, closing. It often takes several months. <a href=\"processus.html\">See the process</a>","Una operación sigue estas etapas: perfil anónimo, NDA, validación, Data Room, preguntas y respuestas, oferta y LOI, due diligence y cierre. Suele tardar varios meses. <a href=\"processus.html\">Ver el proceso</a>"]],
+["rendez|contact|appel|advisor|conseill|appointment|meeting|call|cita|reunion|asesor|hablar|parler|speak|talk|humain|human",["Un Advisor peut vous répondre : <a href=\"rendez-vous.html\">prenez rendez-vous</a> (30 minutes, confidentiel) ou <a href=\"contact.html\">écrivez-nous</a>.","An Advisor can help: <a href=\"rendez-vous.html\">book an appointment</a> (30 minutes, confidential) or <a href=\"contact.html\">write to us</a>.","Un Advisor puede atenderle: <a href=\"rendez-vous.html\">reserve una cita</a> (30 minutos, confidencial) o <a href=\"contact.html\">escríbanos</a>."]],
+["secteur|region|pays|caraib|sector|country|caribbe|pais|caribe",["Les opportunités couvrent notamment les services B2B, la technologie, l’hôtellerie, la logistique, l’agroalimentaire et la santé, surtout dans les Caraïbes. <a href=\"entreprises-a-vendre.html\">Voir les opportunités</a>","Opportunities include B2B services, technology, hospitality, logistics, food processing and healthcare, mostly in the Caribbean. <a href=\"entreprises-a-vendre.html\">See opportunities</a>","Las oportunidades incluyen servicios B2B, tecnología, hotelería, logística, agroalimentario y salud, sobre todo en el Caribe. <a href=\"entreprises-a-vendre.html\">Ver oportunidades</a>"]]
+];
+var C={
+fr:{t:"Assistant DealBridge",p:"Votre question…",s:"Envoyer",o:"Ouvrir l’assistant",x:"Fermer",f:"Je n’ai pas bien compris. Essayez : vendre, acheter, évaluation, confidentialité, coût ou processus. Ou <a href=\"rendez-vous.html\">parlez à un Advisor</a>.",c:["Vendre mon entreprise","Acheter une entreprise","Combien vaut mon entreprise ?","Confidentialité"]},
+en:{t:"DealBridge Assistant",p:"Your question…",s:"Send",o:"Open assistant",x:"Close",f:"I didn’t quite understand. Try: sell, buy, valuation, confidentiality, cost or process. Or <a href=\"rendez-vous.html\">talk to an Advisor</a>.",c:["Sell my business","Buy a business","How much is my business worth?","Confidentiality"]},
+es:{t:"Asistente DealBridge",p:"Su pregunta…",s:"Enviar",o:"Abrir asistente",x:"Cerrar",f:"No entendí bien. Pruebe con: vender, comprar, valoración, confidencialidad, costo o proceso. O <a href=\"rendez-vous.html\">hable con un Advisor</a>.",c:["Vender mi empresa","Comprar una empresa","¿Cuánto vale mi empresa?","Confidencialidad"]}
+};
+var $=function(s){return document.querySelector(s)},cb=$('#cb'),cp=$('#cp'),cm=$('#cm'),ci=$('#ci'),started=false;
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function answer(q){var n=norm(q),best=-1,sc=0;
+ KB.forEach(function(k,i){var s=0;k[0].split('|').forEach(function(w){if(new RegExp('\\b'+w+(w.length<4?'\\b':'')).test(n))s++});if(s>sc){sc=s;best=i}});
+ return best<0?C[L].f:KB[best][1][Math.max(I[L],-1)+1]}
+function add(h,who){var d=document.createElement('div');d.className='m '+who;if(who==='u')d.textContent=h;else d.innerHTML=h;cm.appendChild(d);cm.scrollTop=cm.scrollHeight}
+function ask(q){q=q.trim();if(!q)return;add(q,'u');setTimeout(function(){add(answer(q),'b')},400)}
+function chips(){var c=$('#cc');c.innerHTML='';C[L].c.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){ask(t)};c.appendChild(b)})}
+function ui(){var c=C[L];$('#ct').textContent=c.t;ci.placeholder=c.p;ci.setAttribute('aria-label',c.p);$('#cs').textContent=c.s;cb.setAttribute('aria-label',c.o);$('#cx').setAttribute('aria-label',c.x);chips()}
+function toggle(open){cp.hidden=!open;cb.setAttribute('aria-expanded',open);if(open){if(!started){started=true;add(KB[0][1][I[L]+1],'b')}ci.focus()}else cb.focus()}
+cb.onclick=function(){toggle(cp.hidden)};$('#cx').onclick=function(){toggle(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cp.hidden)toggle(false)});
+$('#cf').onsubmit=function(e){e.preventDefault();ask(ci.value);ci.value=''};
+
+/* ===== 3. CHANGEMENT DE LANGUE ===== */
+var meta=$('meta[name="description"]'),title0=document.title,desc0=meta?meta.content:'';
+function setLang(l){L=l;walk(l);document.documentElement.lang=l;
+ document.title=tr(title0,l);if(meta)meta.content=tr(desc0,l);
+ document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+ ui();try{localStorage.setItem('db-lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+var s=null;try{s=localStorage.getItem('db-lang')}catch(e){}
+if(!s){s=(navigator.language||'fr').slice(0,2)}
+setLang(I.hasOwnProperty(s)?s:'fr');
+})();
+</script>
+</body>
+</html>

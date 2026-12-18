@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer un compte — DealBridge Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: #F5F3EE; color: #0B1A2E; font-family: "Instrument Sans", sans-serif; margin: 0; }
+  .auth-wrap { min-height: 85vh; display: grid; place-items: center; padding: 30px 16px; }
+  .auth-box { background: #fff; max-width: 440px; width: 100%; padding: 34px; border-radius: 12px; border: 1px solid #E2DDD5; box-shadow: 0 12px 32px rgba(11,26,46,0.08); }
+  .auth-box h1 { font-family: "Newsreader", serif; font-size: 1.85rem; margin: 0 0 8px; color: #0B1A2E; }
+  .auth-box p.sub { color: #526075; font-size: 0.95rem; margin: 0 0 22px; }
+  .fg { margin-bottom: 16px; }
+  .fg label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+  .fg input, .fg select { width: 100%; padding: 11px 13px; border: 1px solid #CBD2D9; border-radius: 8px; font: inherit; box-sizing: border-box; }
+  .fg input:focus, .fg select:focus { outline: none; border-color: #B87333; }
+  .btn-submit { width: 100%; background: #0B1A2E; color: #F5F3EE; border: 2px solid #B87333; padding: 12px; border-radius: 8px; font: 600 1rem "Instrument Sans", sans-serif; cursor: pointer; margin-top: 8px; }
+  .btn-submit:hover { background: #142A47; }
+  .msg-box { padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 14px; display: none; }
+  .msg-err { background: #FEE2E2; color: #991B1B; border: 1px solid #F87171; }
+  .msg-ok { background: #DCFCE7; color: #166534; border: 1px solid #4ADE80; }
+  .auth-foot { text-align: center; margin-top: 18px; font-size: 0.9rem; color: #526075; }
+  .auth-foot a { color: #B87333; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <a class="logo" href="index.html"><img src="images/logo.jpg" alt="DealBridge Partners"></a>
+    <nav><a href="index.html">← Retour à l'accueil</a></nav>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth-box">
+    <h1>Créer un espace confidentiel</h1>
+    <p class="sub">Accédez aux dossiers qualifiés ou déposez votre entreprise en toute discrétion.</p>
+
+    <div id="status-msg" class="msg-box"></div>
+
+    <form id="signup-form">
+      <div class="fg">
+        <label for="fullname">Nom complet</label>
+        <input type="text" id="fullname" required placeholder="Jean Dupont">
+      </div>
+      <div class="fg">
+        <label for="role">Votre profil</label>
+        <select id="role" required>
+          <option value="acheteur">Acquéreur / Investisseur</option>
+          <option value="vendeur">Propriétaire / Cédant d'entreprise</option>
+          <option value="advisor">Partenaire / Advisor</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="email">Adresse e-mail professionnelle</label>
+        <input type="email" id="email" required placeholder="nom@entreprise.com">
+      </div>
+      <div class="fg">
+        <label for="password">Mot de passe (6 caractères min.)</label>
+        <input type="password" id="password" required minlength="6" placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn-submit" id="submit-btn">S'inscrire</button>
+    </form>
+
+    <div class="auth-foot">
+      Vous avez déjà un compte ? <a href="connexion.html">Se connecter</a>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+ const firebaseConfig = {
+  apiKey: "AIzaSyD63RgJBkU0SfTn8aumZhYSu2MExMcFg-4",
+  authDomain: "dealbridge12.firebaseapp.com",
+  projectId: "dealbridge12",
+  storageBucket: "dealbridge12.firebasestorage.app",
+  messagingSenderId: "704553737347",
+  appId: "1:704553737347:web:80d939ccf9e1d7674c0fb6",
+  measurementId: "G-2V7JMZT50X"
+};
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const form = document.getElementById('signup-form');
+  const msgBox = document.getElementById('status-msg');
+  const submitBtn = document.getElementById('submit-btn');
+
+  function showMessage(text, isError = true) {
+    msgBox.textContent = text;
+    msgBox.className = 'msg-box ' + (isError ? 'msg-err' : 'msg-ok');
+    msgBox.style.display = 'block';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fullname = document.getElementById('fullname').value.trim();
+    const role = document.getElementById('role').value;
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Création en cours...";
+
+    try {
+      // 1. Création dans Firebase Authentication
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      // 2. Mise à jour du nom affiché
+      await updateProfile(user, { displayName: fullname });
+
+      // 3. Sauvegarde du profil dans Firestore
+      await setDoc(doc(db, "users", user.uid), {
+        uid: user.uid,
+        fullname: fullname,
+        email: email,
+        role: role,
+        ndaSigned: false,
+        createdAt: serverTimestamp()
+      });
+
+      showMessage("Compte créé avec succès ! Redirection...", false);
+      setTimeout(() => { window.location.href = "index.html"; }, 1200);
+
+    } catch (error) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "S'inscrire";
+      if (error.code === 'auth/email-already-in-use') {
+        showMessage("Cette adresse e-mail est déjà utilisée.");
+      } else if (error.code === 'auth/weak-password') {
+        showMessage("Le mot de passe doit contenir au moins 6 caractères.");
+      } else {
+        showMessage("Erreur : " + error.message);
+      }
+    }
+  });
+</script>
+</body>
+</html>
