@@ -2,35 +2,36 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Connexion — DealBridge Partners</title>
+<meta name="theme-color" content="#0B1A2E">
+<link rel="icon" type="image/png" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css?v=20261218">
 <style>
-  body { background: #F5F3EE; color: #0B1A2E; font-family: "Instrument Sans", sans-serif; margin: 0; }
-  .auth-wrap { min-height: 85vh; display: grid; place-items: center; padding: 30px 16px; }
-  .auth-box { background: #fff; max-width: 420px; width: 100%; padding: 34px; border-radius: 12px; border: 1px solid #E2DDD5; box-shadow: 0 12px 32px rgba(11,26,46,0.08); }
-  .auth-box h1 { font-family: "Newsreader", serif; font-size: 1.85rem; margin: 0 0 8px; color: #0B1A2E; }
-  .auth-box p.sub { color: #526075; font-size: 0.95rem; margin: 0 0 22px; }
+  .auth-wrap { min-height: calc(100vh - 72px); display: grid; place-items: center; padding: 30px 16px; }
+  .auth-box { background: var(--card); max-width: 420px; width: 100%; padding: 34px; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(11,26,46,0.08); }
+  .auth-box h1 { font-size: 1.85rem; margin: 0 0 8px; }
+  .auth-box p.sub { color: var(--mut); font-size: 0.95rem; margin: 0 0 22px; }
   .fg { margin-bottom: 16px; }
   .fg label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
-  .fg input { width: 100%; padding: 11px 13px; border: 1px solid #CBD2D9; border-radius: 8px; font: inherit; box-sizing: border-box; }
-  .fg input:focus { outline: none; border-color: #B87333; }
-  .btn-submit { width: 100%; background: #0B1A2E; color: #F5F3EE; border: 2px solid #B87333; padding: 12px; border-radius: 8px; font: 600 1rem "Instrument Sans", sans-serif; cursor: pointer; margin-top: 8px; }
+  .fg input { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  .fg input:focus { outline: none; border-color: var(--cu); }
+  .btn-submit { width: 100%; background: var(--navy); color: #F5F3EE; border: 2px solid var(--cu); padding: 12px; border-radius: 8px; font: 600 1rem "Instrument Sans", sans-serif; cursor: pointer; margin-top: 8px; }
   .btn-submit:hover { background: #142A47; }
-  .forgot { display: block; text-align: right; font-size: 0.84rem; color: #526075; margin-top: -8px; margin-bottom: 16px; cursor: pointer; text-decoration: underline; }
+  .forgot { display: block; text-align: right; font-size: 0.84rem; color: var(--mut); margin-top: -8px; margin-bottom: 16px; cursor: pointer; text-decoration: underline; }
   .msg-box { padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 14px; display: none; }
   .msg-err { background: #FEE2E2; color: #991B1B; border: 1px solid #F87171; }
   .msg-ok { background: #DCFCE7; color: #166534; border: 1px solid #4ADE80; }
-  .auth-foot { text-align: center; margin-top: 18px; font-size: 0.9rem; color: #526075; }
-  .auth-foot a { color: #B87333; font-weight: 600; text-decoration: none; }
+  .auth-foot { text-align: center; margin-top: 18px; font-size: 0.9rem; color: var(--mut); }
+  .auth-foot a { color: var(--cu); font-weight: 600; text-decoration: none; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="w">
-    <a class="logo" href="index.html"><img src="images/logo.jpg" alt="DealBridge Partners"></a>
+    <a class="logo" href="index.html"><img src="logo.jpg" alt="DealBridge Partners"></a>
     <nav><a href="index.html">← Retour à l'accueil</a></nav>
   </div>
 </header>
@@ -40,7 +41,7 @@
     <h1>Accès Data Room</h1>
     <p class="sub">Connectez-vous pour suivre vos dossiers et opportunités confidentielles.</p>
 
-    <div id="status-msg" class="msg-box"></div>
+    <div id="status-msg" class="msg-box" role="alert"></div>
 
     <form id="login-form">
       <div class="fg">
@@ -65,15 +66,15 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
   import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
- const firebaseConfig = {
-  apiKey: "AIzaSyD63RgJBkU0SfTn8aumZhYSu2MExMcFg-4",
-  authDomain: "dealbridge12.firebaseapp.com",
-  projectId: "dealbridge12",
-  storageBucket: "dealbridge12.firebasestorage.app",
-  messagingSenderId: "704553737347",
-  appId: "1:704553737347:web:80d939ccf9e1d7674c0fb6",
-  measurementId: "G-2V7JMZT50X"
-};
+  const firebaseConfig = {
+    apiKey: "AIzaSyD63RgJBkU0SfTn8aumZhYSu2MExMcFg-4",
+    authDomain: "dealbridge12.firebaseapp.com",
+    projectId: "dealbridge12",
+    storageBucket: "dealbridge12.firebasestorage.app",
+    messagingSenderId: "704553737347",
+    appId: "1:704553737347:web:80d939ccf9e1d7674c0fb6",
+    measurementId: "G-2V7JMZT50X"
+  };
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -113,7 +114,6 @@
     }
   });
 
-  // Réinitialisation du mot de passe
   document.getElementById('forgot-pwd').addEventListener('click', async () => {
     const email = document.getElementById('email').value.trim();
     if (!email) {
@@ -128,5 +128,6 @@
     }
   });
 </script>
+<script>document.querySelectorAll('img[src*="logo.jpg"]').forEach(function(i){i.addEventListener('error',function(){if(i.dataset.r)return;i.dataset.r='1';var s=document.createElement('span');s.textContent='DealBridge Partners';s.style.cssText='font-family:Newsreader,serif;font-weight:600;color:#F5F3EE';i.replaceWith(s)})})</script>
 </body>
 </html>
