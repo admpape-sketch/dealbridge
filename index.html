@@ -22,10 +22,15 @@
 <meta name="twitter:title" content="DealBridge Partners — Acheter, vendre et transmettre des entreprises">
 <meta name="twitter:description" content="Nous connectons des propriétaires avec des acquéreurs qualifiés et accompagnons chaque transaction de la valorisation au closing.">
 <meta name="twitter:image" content="https://www.votredomaine.com/images/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>
-.lang{display:flex;gap:4px}
+header .w{gap:12px}
+nav{gap:12px;font-size:.86rem;white-space:nowrap}
+nav a{color:#F5F3EE;flex-shrink:0}
+.lang{display:flex;gap:4px;flex-shrink:0}
 .lang button{background:none;border:1px solid #ffffff44;color:#F5F3EE;border-radius:6px;padding:4px 9px;font:600 .8rem "Instrument Sans",sans-serif;cursor:pointer;opacity:.75}
 .lang button[aria-pressed="true"]{opacity:1;border-color:var(--cu);background:#B8733355}
 .lang button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
@@ -45,20 +50,29 @@
 .cf{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);max-width:none}
 .cf input{flex:1}.cf .btn{padding:9px 14px}
 
-/* Styles ajoutés pour l'authentification et les photos */
-.auth-nav{display:flex;align-items:center;gap:8px;margin-left:8px}
-.auth-link{color:#F5F3EE;text-decoration:none;font-size:.88rem;font-weight:500;padding:7px 12px;border:1px solid #ffffff44;border-radius:6px;transition:.2s}
+/* Auth & photos */
+.auth-nav{display:flex;align-items:center;gap:8px;margin-left:4px;flex-shrink:0}
+.auth-link{color:#F5F3EE;text-decoration:none;font-size:.85rem;font-weight:500;padding:6px 11px;border:1px solid #ffffff44;border-radius:6px;transition:.2s;background:none;cursor:pointer;white-space:nowrap}
 .auth-link:hover{border-color:var(--cu);background:#ffffff11}
-.card-img{width:100%;height:175px;object-fit:cover;border-radius:8px;margin-bottom:14px;display:block}
-.hero-banner{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin:24px 0 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid #ffffff22}
-@media(max-width:900px){.lang{margin-left:auto;margin-right:10px}.auth-nav{margin:10px 0}}
+.auth-signup{margin:0;padding:7px 13px;font-size:.85rem;white-space:nowrap}
+.role-badge{background:var(--cu);color:#fff;font-size:.65rem;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-left:6px;letter-spacing:.03em}
+.card-img{width:100%;height:175px;object-fit:cover;border-radius:8px;margin-bottom:14px;display:block;background:var(--soft)}
+.hero-banner{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin:24px 0 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid #ffffff22;display:block}
+.img-missing{opacity:.65}
+@media(max-width:1180px){
+  #mb{display:block}
+  nav{display:none;position:fixed;top:calc(72px + env(safe-area-inset-top,0px));left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:16px 20px;gap:12px;z-index:12;border-bottom:2px solid var(--cu);max-height:calc(100vh - 72px);overflow-y:auto;white-space:normal}
+  nav.open{display:flex}
+  .lang{margin-left:auto}
+  .auth-nav{margin:6px 0 0;flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="w">
     <a class="logo" href="index.html" aria-label="DealBridge Partners, accueil"><img src="images/logo.jpg" alt="DealBridge Partners"></a>
-    <button id="mb" aria-label="Menu">Menu</button>
+    <button id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav">
       <a href="acheter.html">Acheter</a>
       <a href="vendre.html">Vendre</a>
@@ -71,7 +85,7 @@
       <a href="contact.html">Contact</a>
       <div class="auth-nav" id="auth-area">
         <a href="connexion.html" class="auth-link" id="nav-login">Connexion</a>
-        <a href="inscription.html" class="btn" style="margin:0;padding:8px 14px;opacity:1" id="nav-signup">S'inscrire</a>
+        <a href="inscription.html" class="btn auth-signup" id="nav-signup">S'inscrire</a>
       </div>
     </nav>
     <div class="lang" role="group" aria-label="Langue / Language / Idioma">
@@ -88,11 +102,10 @@
       <img class="herologo" src="images/logo.jpg" alt="DealBridge Partners : Connect, Transact, Grow">
       <h1>La plateforme confidentielle pour acheter, vendre et transmettre des entreprises.</h1>
       <p>Nous connectons des propriétaires avec des acquéreurs qualifiés et accompagnons chaque transaction de la valorisation au closing.</p>
-      <a class="btn " href="deposer.html">Vendre mon entreprise</a>
+      <a class="btn" href="deposer.html">Vendre mon entreprise</a>
       <a class="btn o" href="devenir-acheteur.html">Trouver une entreprise</a>
-      
-      <!-- Photo libre de droits : Réunion stratégique / M&A -->
-      <img class="hero-banner" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80" alt="Conseil et transmission d'entreprises">
+
+      <img class="hero-banner" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80" alt="Conseil et transmission d'entreprises" loading="lazy">
 
       <div class="stats">
         <div><b>4 niveaux</b>d’accès confidentiel</div>
@@ -102,7 +115,7 @@
     </div>
   </section>
 
-  <section class="sec ">
+  <section class="sec">
     <div class="w">
       <h2>Trois piliers</h2>
       <div class="g">
@@ -127,24 +140,21 @@
       <h2>Opportunités récentes</h2>
       <div class="g">
         <div class="c big">
-          <!-- Photo libre de droits : Services B2B -->
-          <img class="card-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Bureaux PME services B2B">
+          <img class="card-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Bureaux PME services B2B" loading="lazy">
           <span class="tag">Services B2B · Caraïbes</span>
           <h3>PME de services B2B</h3>
           <p>CA : 1,5 M$<br>EBITDA : 300 K$<br>15 employés<br>Prix indicatif : sur demande</p>
           <p style="margin-top:14px"><a class="btn o" href="devenir-acheteur.html">Voir le dossier</a></p>
         </div>
         <div class="c big">
-          <!-- Photo libre de droits : SaaS / Tech -->
-          <img class="card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Éditeur de logiciels SaaS">
+          <img class="card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Éditeur de logiciels SaaS" loading="lazy">
           <span class="tag">Technologie · Amérique du Nord</span>
           <h3>Éditeur de logiciels SaaS</h3>
           <p>CA : 2,8 M$<br>EBITDA : 700 K$<br>22 employés<br>Prix indicatif : sur demande</p>
           <p style="margin-top:14px"><a class="btn o" href="devenir-acheteur.html">Voir le dossier</a></p>
         </div>
         <div class="c big">
-          <!-- Photo libre de droits : Commerce spécialisé -->
-          <img class="card-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80" alt="Chaîne de boutiques spécialisées">
+          <img class="card-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80" alt="Chaîne de boutiques spécialisées" loading="lazy">
           <span class="tag">Commerce de détail · Caraïbes</span>
           <h3>Chaîne de boutiques spécialisées</h3>
           <p>CA : 3,2 M$<br>EBITDA : 400 K$<br>28 employés<br>Prix indicatif : sur demande</p>
@@ -155,11 +165,11 @@
     </div>
   </section>
 
-  <section class="sec ">
+  <section class="sec">
     <div class="w">
       <h2>Combien vaut votre entreprise ?</h2>
       <p>Obtenez une fourchette indicative en deux minutes, sans engagement.</p>
-      <a class="btn " href="evaluation.html">Estimer ma valeur</a>
+      <a class="btn" href="evaluation.html">Estimer ma valeur</a>
     </div>
   </section>
 
@@ -167,7 +177,7 @@
     <div class="w">
       <h2>Prêt à lancer votre projet ?</h2>
       <p>Échangeons en toute confidentialité avec un Advisor.</p>
-      <a class="btn " href="rendez-vous.html">Prendre rendez-vous</a>
+      <a class="btn" href="rendez-vous.html">Prendre rendez-vous</a>
       <a class="btn o" href="evaluation.html">Estimer mon entreprise</a>
     </div>
   </section>
@@ -221,15 +231,23 @@
 
 <script src="js/site.js"></script>
 
-<!-- CONNEXION FIREBASE & GESTION DE SESSION -->
+<script>
+// Fallback vizyèl si yon imaj lokal pa egziste sou GitHub Pages
+document.querySelectorAll('img').forEach(function(img){
+  img.addEventListener('error', function(){
+    if(img.dataset.fallbackDone) return;
+    img.dataset.fallbackDone = '1';
+    img.classList.add('img-missing');
+  });
+});
+</script>
+
 <!-- CONNEXION FIREBASE & GESTION DE SESSION -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
   import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
   import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-  // Configuration Firebase de votre projet dealbridge12
   const firebaseConfig = {
     apiKey: "AIzaSyD63RgJBkU0SfTn8aumZhYSu2MExMcFg-4",
     authDomain: "dealbridge12.firebaseapp.com",
@@ -240,57 +258,56 @@
     measurementId: "G-2V7JMZT50X"
   };
 
-  // Initialisation propre de Firebase, Auth, Firestore et Analytics
   const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
   const auth = getAuth(app);
   const db = getFirestore(app);
-
   const authArea = document.getElementById('auth-area');
 
-  // Écouteur d'état de connexion de l'utilisateur
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
   onAuthStateChanged(auth, async (user) => {
-    if (user) {
-      let displayName = user.displayName || user.email.split('@')[0];
-      let roleBadge = "";
+    if (!user) return;
+    let displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Compte');
+    let role = '';
 
-      // Récupération sécurisée du profil et du rôle depuis Firestore
-      try {
-        const userDocRef = doc(db, "users", user.uid);
-        const userSnap = await getDoc(userDocRef);
-        if (userSnap.exists()) {
-          const data = userSnap.data();
-          if (data.fullname) displayName = data.fullname;
-          if (data.role) {
-            roleBadge = `<span style="background:var(--cu);color:#fff;font-size:.65rem;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-left:6px;letter-spacing:.03em;">${data.role}</span>`;
-          }
-        }
-      } catch (err) {
-        console.warn("Impossible de charger le profil Firestore :", err.message);
+    try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      if (snap.exists()) {
+        const data = snap.data();
+        if (data.fullname) displayName = data.fullname;
+        if (data.role) role = data.role;
       }
-
-      // Affichage du nom, du rôle et du bouton de déconnexion dans la navbar
-      authArea.innerHTML = `
-        <span style="color:#F5F3EE;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;">👤 ${displayName} ${roleBadge}</span>
-        <button type="button" id="btn-logout" class="auth-link" style="background:none;cursor:pointer;">Déconnexion</button>
-      `;
-
-      // Gestion du clic sur le bouton de déconnexion
-      document.getElementById('btn-logout').addEventListener('click', async () => {
-        try {
-          await signOut(auth);
-          window.location.reload();
-        } catch (error) {
-          console.error("Erreur lors de la déconnexion :", error);
-        }
-      });
+    } catch (err) {
+      console.warn("Profil Firestore :", err.message);
     }
+
+    const badge = role ? `<span class="role-badge">${escapeHtml(role)}</span>` : '';
+    authArea.innerHTML = `
+      <span style="color:#F5F3EE;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap;">👤 ${escapeHtml(displayName)}${badge}</span>
+      <button type="button" id="btn-logout" class="auth-link">Déconnexion</button>
+    `;
+
+    if (typeof window.__dbApplyLang === 'function') {
+      window.__dbApplyLang();
+    }
+
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      try {
+        await signOut(auth);
+        window.location.reload();
+      } catch (e) {
+        console.error("Déconnexion :", e);
+      }
+    });
   });
 </script>
 
 <script>
 (function(){
-/* ===== 1. TRADUCTIONS : clé = texte français de la page, valeur = [anglais, espagnol] ===== */
 var D={
 "Menu":["Menu","Menú"],"Acheter":["Buy","Comprar"],"Vendre":["Sell","Vender"],"Opportunités":["Opportunities","Oportunidades"],"Services":["Services","Servicios"],"Processus":["Process","Proceso"],"Évaluation":["Valuation","Valoración"],"À propos":["About","Acerca de"],"Ressources":["Resources","Recursos"],"Contact":["Contact","Contacto"],
 "Connexion":["Log in","Iniciar sesión"],"S'inscrire":["Sign up","Registrarse"],"Déconnexion":["Log out","Cerrar sesión"],
@@ -324,7 +341,6 @@ function tr(t,l){var i=I[l],m;if(i<0)return t;
 function walk(l){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('script,style,#cp')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n;
  while(n=w.nextNode()){if(n.__o===undefined)n.__o=n.data;var t=n.__o.trim();if(!t)continue;n.data=n.__o.replace(t,tr(t,l))}}
 
-/* ===== 2. TEXTES DU CHATBOT ===== */
 var KB=[
 ["bonjour|salut|bonsoir|hello|hi|hey|hola|buenas",["Bonjour ! Je suis l’assistant DealBridge. Posez-moi une question sur l’achat, la vente ou l’évaluation d’une entreprise.","Hello! I’m the DealBridge assistant. Ask me about buying, selling or valuing a business.","¡Hola! Soy el asistente de DealBridge. Pregúnteme sobre comprar, vender o valorar una empresa."]],
 ["vend|vente|cedant|sell|sale|vender|venta|ceder",["Pour vendre : estimez la valeur de votre entreprise, échangez avec un Advisor, nous préparons un dossier anonyme, puis nous le présentons à des acheteurs qualifiés jusqu’au closing. <a href=\"deposer.html\">Déposer mon entreprise</a>","To sell: estimate your business value, talk to an Advisor, we prepare an anonymous file and present it to qualified buyers through to closing. <a href=\"deposer.html\">List my business</a>","Para vender: estime el valor de su empresa, hable con un Advisor, preparamos un expediente anónimo y lo presentamos a compradores calificados hasta el cierre. <a href=\"deposer.html\">Publicar mi empresa</a>"]],
@@ -355,12 +371,12 @@ cb.onclick=function(){toggle(cp.hidden)};$('#cx').onclick=function(){toggle(fals
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cp.hidden)toggle(false)});
 $('#cf').onsubmit=function(e){e.preventDefault();ask(ci.value);ci.value=''};
 
-/* ===== 3. CHANGEMENT DE LANGUE ===== */
 var meta=$('meta[name="description"]'),title0=document.title,desc0=meta?meta.content:'';
 function setLang(l){L=l;walk(l);document.documentElement.lang=l;
  document.title=tr(title0,l);if(meta)meta.content=tr(desc0,l);
  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
  ui();try{localStorage.setItem('db-lang',l)}catch(e){}}
+window.__dbApplyLang=function(){walk(L)};
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
 var s=null;try{s=localStorage.getItem('db-lang')}catch(e){}
 if(!s){s=(navigator.language||'fr').slice(0,2)}
